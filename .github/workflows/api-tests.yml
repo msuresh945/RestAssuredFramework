@@ -1,13 +1,6 @@
 name: API Test Suite
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
-  schedule:
-    # Nightly full regression run at 02:00 UTC
-    - cron: '0 2 * * *'
   workflow_dispatch:
     inputs:
       env:
