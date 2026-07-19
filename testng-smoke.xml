@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  Fast smoke suite - only methods tagged groups={"smoke", ...}.
+  Intended for CI to run on every commit/PR, with the full testng.xml
+  reserved for nightly/scheduled regression runs.
+
+  Run with: mvn test -DsuiteXmlFile=testng-smoke.xml
+  (requires overriding the surefire suiteXmlFiles element, or pass
+   -Dsurefire.suiteXmlFiles=testng-smoke.xml depending on your surefire setup)
+-->
+<suite name="API Smoke Suite" parallel="methods" thread-count="5" verbose="1">
+
+    <listeners>
+        <listener class-name="utils.RetryTransformer" />
+        <listener class-name="io.qameta.allure.testng.AllureTestNg" />
+    </listeners>
+
+    <test name="Smoke">
+        <groups>
+            <run>
+                <include name="smoke" />
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.auth.AuthTests" />
+            <class name="tests.products.ProductTests" />
+            <class name="tests.users.UserTests" />
+            <class name="tests.cart.CartTests" />
+        </classes>
+    </test>
+
+</suite>
